@@ -1,0 +1,25 @@
+/* jogos de mini-2.js: a área tem sempre a proporção 360x260 e encolhe para caber na altura */
+.m2 .mj{position:relative;width:min(100%,560px,calc((100dvh - 330px)*1.385));min-width:min(100%,270px);aspect-ratio:360/260;border-radius:10px;overflow:hidden;touch-action:none;cursor:pointer;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;background:linear-gradient(light-dark(#dfe5e7,#2e3136) 0 80%,light-dark(#c3c9cb,#222428) 80%)}
+.m2 .mj svg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.m2 .mj text{font-family:var(--f);font-weight:800}
+#mini.m2 #mdica{min-height:2.8em;display:grid;align-items:center;text-align:center;text-wrap:balance}
+.m2 #mdica.bom,.m2 #mdica.aten,.m2 #mdica.ruim{font-weight:700}
+@media(pointer:coarse){.m2 .mj:focus-visible{outline:0}}
+.m2 .pips *{fill:none;stroke:var(--bor);stroke-width:1.8}.m2 .pips .b{fill:var(--bom);stroke:var(--bom)}.m2 .pips .a{fill:var(--aten);stroke:var(--aten)}.m2 .pips .r{fill:var(--ruim);stroke:var(--ruim)}
+.m2 .tq{font-size:32px;fill:#e6e7e4;font-stretch:112%}.m2 .tu{font-size:15.5px;fill:#c6cace;font-weight:600!important}.m2 .tc{font-size:15px}
+/* câmbio */
+.mj-c .pv{font-size:19px;fill:#c6cace;font-weight:700!important}.mj-c .pt{font-size:36px;fill:#e6e7e4;font-weight:900!important;font-stretch:112%}
+.mj-c .mar{font-size:22px;fill:#c6cace}.mj-c .mar.vem{fill:#ffd21f}.mj-c .mb{font-size:24px;fill:var(--t);font-weight:900!important}
+.mj-c .aco path{fill:light-dark(#8b9399,#7c848a);stroke:light-dark(#5f666c,#4d5359);stroke-width:1.4}
+/* suspensão */
+.mj-s .disco{fill:light-dark(#b9c0c4,#969da2)}.mj-s .cubo{fill:light-dark(#d3d8db,#b4bbc0)}.mj-s .has{fill:light-dark(#5c6369,#9aa1a6)}
+/* elétrica */
+#mini .mj-e{background:#17181a}.mj-e .le{font-size:18px;fill:#fff}.mj-e .ico{fill:none;stroke:#8d9397;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.mj-e .on .ico{stroke:#ffd21f}.mj-e .on .gl{opacity:.2}.mj-e .ap.fim .ico{transform:scale(.8)}.mj-e .est{font-size:18px;fill:#e6e7e4}.mj-e .sel rect{fill:#4a4e54}
+/* interior */
+#mini .mj-i canvas{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0;background:none;cursor:pointer}
+.mj-i .mjb{position:absolute;left:10px;right:10px;top:8px;height:6px;border-radius:3px;background:#0000006b;overflow:hidden}.mj-i .mjb b{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:0 50%}
+/* pneus */
+.mj-p .mjr{position:absolute;left:20.556%;top:12.308%;width:61.111%;height:84.615%;will-change:transform;pointer-events:none}.mj-p .pn{fill:#17181a;stroke:light-dark(#17181a,#5a5f65);stroke-width:2}.mj-p .pe{fill:light-dark(#6f767c,#4a4f55)}
+/* deitado: o painel vai para o lado direito e a área encolhe até caber */
+@media(max-height:500px){#mini.m2{left:auto;right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));width:min(470px,46vw);border-radius:14px;padding:9px 12px;gap:6px;overflow:hidden}
+ .m2 .mj{width:min(100%,calc((100dvh - 156px)*1.385))}#mini.m2 h3{font-size:16px}#mini.m2 #mdica{font-size:13px;line-height:1.25;min-height:2.5em}.m2 .linha{flex-wrap:nowrap;gap:8px}.m2 .linha .bt{padding:4px 9px;font-size:13px;white-space:nowrap}}

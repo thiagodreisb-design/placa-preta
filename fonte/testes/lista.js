@@ -1,0 +1,2 @@
+/* ordem dos arquivos de regras, lida do index.html, para os testes sem tela */
+const fs=require('fs'),path=require('path'); module.exports=(J)=>{ J=J||path.join(__dirname,'../jogo'); const h=fs.readFileSync(path.join(J,'index.html'),'utf8'); return [...h.matchAll(/<script src="([^"]+)\.js"/g)].map(m=>m[1]).filter(f=>/^(desenho|arte-|gente|dados|modelos-|textos|motor|segredos|rua|troca|equipe-|clientes-|historias-|conversa|acompanha|rotina|oficina)/.test(f)); };
