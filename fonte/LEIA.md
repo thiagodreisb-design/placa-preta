@@ -23,6 +23,7 @@ O jogo que abre no site é o `index.html` da raiz do repositório. Ele é montad
 | `node testes/oficina.js`, `placa.js`, `minis.js`, `mac-ofi.js` | equipe da oficina e minijogos |
 | `node testes/joga.js testes/tutor.js 390 844` e `tutor2.js` | o tutorial do começo ao fim, só tocando no que ele manda; recusar, pular, parar e recarregar. `TUT=1` liga a aula no robô `mac.js` |
 | `node testes/recados.js` e `node testes/joga.js testes/recados-tela.js 390 844` | o número de recados bate com a lista a qualquer hora |
+| `node testes/joga.js testes/palavra.js 390 844` | as quatro respostas quando quem vende pede a palavra |
 | `node testes/leva.js` | levar a carreira de um endereço para outro |
 | `node testes/simula.js 3 420 medio s` | ritmo: em quantas horas se chega a cada ponto |
 | `node testes/safari.js roteiro.js` | o mesmo motor do Safari (precisa de `webkit2gtk-driver` e `xvfb`) |
