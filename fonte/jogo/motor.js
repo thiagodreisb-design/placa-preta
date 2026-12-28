@@ -361,6 +361,10 @@ function lePend(p){ if(!p) return null; if(p.k==='ev'){ const e=EV(p.id); if(!e)
   if(p.k==='cons'||p.k==='balcao') return leBalcao(p); if(p.k==='seg') return leSeg(p); if(p.k==='rua'||p.k==='rua2') return leRua(p);
   if(p.k==='os'){ const c=p.carro, ini=['oficina','patio'].some(cabe), h=Math.round(p.h); return {titulo:p.p.nome.split(' ')[0]+' precisa de conserto',p:p.p,nome:p.p.nome,carro:c,os:true,texto:(ela(c)?'Minha ':'Meu ')+M(c.m).curto+' '+p.q+'. Você arruma? Pago '+brl(p.paga)+' de mão de obra e a peça é por minha conta. Preciso em '+p.prazo+' dias.',op:[{t:'Fechado, pode deixar',d:(ini?'Cerca de '+h+' h de serviço':'Sem vaga: libere a oficina ou o pátio'),falta:!ini},{t:'Por '+brl(redondo(p.paga*1.2))+' eu faço',d:'Pode aceitar ou ir embora',falta:!ini},{t:'Agora não dá',d:'A pessoa procura outra oficina'}]}; }
   if(p.k==='pai') return p.txt; return null; }
+/* recados do celular que ainda dá para abrir. O assunto pode sumir no meio do dia: cliente foi embora, carro vendido, alguém saiu da equipe. Toda contagem e toda lista usam estas duas */
+var abreP=p=>{ try{ return lePend(p); }catch(e){ console.error(e); return null; } };
+function recadosV(){ return G.pend.filter(p=>p.via!=='pessoa'&&abreP(p)); }
+function visitasV(){ return G.pend.filter(p=>p.via==='pessoa'&&!p.res&&abreP(p)); }
 /* devolve {t,ef}. {falta:true} quando não dá para pagar: o recado continua esperando */
 function decide(p,i){ const q=p&&G.pend.includes(p)?lePend(p):null; if(!q){ G.pend=G.pend.filter(x=>x!==p); return {t:'Isso já se resolveu sem você.',ef:[]}; } if(q.op.length&&!q.op[i]) i=q.op.length-1; if(q.op[i]&&q.op[i].falta) return {falta:true};
   G.pend=G.pend.filter(x=>x!==p); if(p.k==='ev'){ const o=EV(p.id).op[i]; let r=o; if(o.sorte!=null) r=(chance(o.sorte)?o.bom:o.ruim)||{}; return {t:preenche(reaisEv(r.r),p.v),ef:aplicaEf(r.ef,p)}; }

@@ -109,6 +109,8 @@ function terminaAt(f,k){ const c=carro(k.c), R_=G.regra||(G.regra={desc:.06,tab:
 function salao(){ if(!G||G.fimJogo||diaSem()===0) return; let mudou=false;
   if(G.auto&&G.hora<17.9) for(const f of G.equipe) if(vendLivre(f)){ const k=G.clientes.find(k=>k.est==='chega'&&!k.at&&!k.final&&!(carro(k.c)||{pai:1}).pai&&!ocupado(k)); if(k){ pegaCliente(f,k); mudou=true; } }
   for(const k of G.clientes.slice()) if(k.at&&k.est==='chega'){ const f=acheF(k.at.f); if(!f){ k.at=null; continue; } if(G.hora>=k.at.fim&&!ocupado(k)){ terminaAt(f,k); mudou=true; } }
+  /* pedido de palavra que ficou sem resposta: sai do celular e conta o que houve */
+  for(const p of G.pend.filter(p=>p.k==='autoriza'&&!lePend(p))){ G.pend=G.pend.filter(q=>q!==p); mudou=true; const k=G.clientes.find(k=>k.id===p.kk), c=carro(p.c); if(c&&c.onde==='loja'&&(!k||k.est==='sai'&&k.res!=='vende')) avisa(p.p.nome.split(' ')[0]+' cansou de esperar a sua palavra e foi embora sem '+oA(c)+' '+nomeCarro(c)+'.','aten'); }
   if(mudou&&typeof aoSalao==='function') aoSalao(); }
 var _horaLoja=horaLoja, _passaH=passaHoras, _fimDiaV=fimDia, _abreCli=abreCliente, _moviV=movimento;
 horaLoja=function(s){ const a=_simS; _simS=!!s; try{ return _horaLoja(s); }finally{ _simS=a; } };
