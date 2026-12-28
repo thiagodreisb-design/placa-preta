@@ -1,0 +1,10 @@
+/* tutorial: recusar, recarregar no meio, pular uma lição, parar e refazer pelos Ajustes */
+await p.waitForFunction(()=>!document.querySelector('#carrega'),null,{timeout:60000}); const T=async n=>{ await espera(480); await p.getByRole('button',{name:n}).first().tap({timeout:5000}); await espera(350); }, diz=(n,v)=>{ console.log((v?'ok     ':'FALHOU ')+n); };
+const quieto=()=>ev(()=>{ W.R.render=()=>{}; }), cria=async()=>{ await T('Seguir'); await T('Seguir'); await T('Abrir a garagem'); await espera(500); }; await quieto();
+await T('Começar'); await cria(); await T('Já sei jogar'); diz('recusar deixa a meta normal e nenhum cartão',await ev(()=>!tutOn()&&!!document.querySelector('#meta')&&!document.querySelector('#tutor')&&!document.querySelector('#folha')));
+await T(/^Celular/); await T(/Ajustes/); await T(/Fazer o tutorial/); diz('ligar pelos Ajustes mostra a lição 1',await ev(()=>tutOn()&&document.querySelector('#tutor').innerText.includes('lição 1')));
+await T('Parar ou pular a lição'); await T('Pular só esta lição'); diz('pular vai para a lição 2',await ev(()=>document.querySelector('#tutor').innerText.includes('lição 2')));
+await ev(()=>{ W.arrastou=99; }); await espera(700); diz('lição 3 aponta a seta para o carro',await ev(()=>!!W.mira&&document.querySelector('#tutor').innerText.includes('lição 3'))); await ev(()=>salva());
+await p.reload(); await p.waitForFunction(()=>!document.querySelector('#carrega'),null,{timeout:60000}); await quieto(); await T(/^Continuar/); await espera(700); diz('recarregar continua na mesma lição',await ev(()=>tutOn()&&LICOES[G.tutor.p].id==='carro'&&document.querySelector('#tutor').innerText.includes('lição 3')&&!!W.mira));
+await T('Parar ou pular a lição'); await T('Parar o tutorial'); diz('parar tira cartão, seta e brilho',await ev(()=>!tutOn()&&!document.querySelector('#tutor')&&!W.mira&&!document.querySelector('.tut-alvo')&&!!document.querySelector('#meta')));
+await ev(()=>{ abreCarro(G.carros[0]); }); await espera(400); diz('sem aula, a tela do carro abre limpa',await ev(()=>!document.querySelector('.tutf')&&!!document.querySelector('#folha .corpo')));
