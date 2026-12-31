@@ -144,7 +144,7 @@ label{font-weight:700;font-size:15px;display:grid;gap:6px}
 #capa nav{display:grid;gap:10px;width:min(100%,420px);align-self:center}
 #capa nav .bt{min-height:56px;font-size:18px;border:0;background:var(--placa);color:var(--letra)}
 #capa nav .bt.go{background:#ffd21f;color:#17181a}
-#capa .pe{display:flex;gap:10px}#capa .pe .bt{flex:1;font-size:15px;min-height:48px}
+#capa .pe{display:flex;gap:10px}#capa .versao{margin:2px auto 0;padding:3px 12px;border-radius:99px;background:#17181ad9;color:#fff;font-size:13px;font-weight:600}#capa .pe .bt{flex:1;font-size:15px;min-height:48px}
 #carrega{position:fixed;inset:0;z-index:20;background:#e8701e;color:#141517;display:grid;place-content:center;gap:18px;padding:24px;text-align:center}
 #carrega b{font:900 italic clamp(30px,9vw,54px)/1 var(--f);font-stretch:125%}
 #carrega div{height:12px;background:#14151733;width:min(74vw,360px)}#carrega i{display:block;height:100%;width:8%;background:#141517;transition:width .25s}

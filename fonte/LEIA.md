@@ -9,7 +9,10 @@ O jogo que abre no site é o `index.html` da raiz do repositório. Ele é montad
 - `sincroniza.sh`: monta e copia tudo para um clone deste repositório.
 - `CONTRATO*.md`: regras de dados, desenho, 3D e tom do texto.
 
+Peças do visual: `visual.js` (luz e materiais), `verde.js` (folhagem), `pessoa.js` (pessoas de perto), `foco.js` (quem aparece detalhado), `ponto.js` (loja por dentro e por fora), `cidade.js` (rua e morro).
+
 ## Atualizar o site
+0. O jogo existe em dois endereços: este site e o artefato do Claude. Atualize os dois juntos e troque `VERSAO` em `jogo/efeitos.js`: ela aparece na capa.
 1. Mexa em `jogo/`.
 2. Rode os testes abaixo.
 3. `bash sincroniza.sh /caminho/do/clone`, confira o `git diff --stat`, faça o commit e o push na `main`. O GitHub Pages atualiza em cerca de um minuto.

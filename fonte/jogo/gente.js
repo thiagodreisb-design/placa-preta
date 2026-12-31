@@ -241,7 +241,7 @@ var _gente=(function(){
     if(tipo==='jornalista') u.porCima=P('M70 101L75 84L81 86L77.6 101Z','#2c3038',1.2)+C(79.4,80,6.4,'#8e959c',1.3)+P('M74 78.6L85 81.4M76.6 74.8L82.6 85.6','none',.8,'#4d5458');
     return u; }
 
-  return {aparencia:aparencia, rosto:function(q){ q=q||{}; var h=q.humor>0?1:q.humor<0?-1:0, a=aparencia(q); return monta(FIXO[a.id]?FIXO[a.id](h,a):tracos(a,h)); }};
+  return {aparencia:aparencia, tracos:function(a){ return FIXO[a.id]?FIXO[a.id](0,a):tracos(a,0); }, rosto:function(q){ q=q||{}; var h=q.humor>0?1:q.humor<0?-1:0, a=aparencia(q); return monta(FIXO[a.id]?FIXO[a.id](h,a):tracos(a,h)); }};
 })();
 /* aparencia(q): ficha da pessoa, usada pelo rosto e pelo boneco. rosto(q): o desenho. Os dois aceitam q.ap, uma ficha pronta (mesmo incompleta). */
 function aparencia(q){ return _gente.aparencia(q); }
