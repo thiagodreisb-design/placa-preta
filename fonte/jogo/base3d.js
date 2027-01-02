@@ -11,12 +11,12 @@ function matVert(){ return _matV||(_matV=new T.MeshLambertMaterial({vertexColors
 function matLuz(){ return _matVE||(_matVE=new T.MeshLambertMaterial({vertexColors:true,emissive:'#ffd9a0',emissiveIntensity:0})); }
 
 /* de que a coisa é feita: quem monta põe em M.tp antes de desenhar e o sombreamento (visual.js) faz o resto. 0 = descobre pela cor */
-var TIPO={nada:0,vidro:1,folha:2,casca:3,telha:4,painel:5,madeira:6,ferro:7,concreto:8,tijolo:9,liso:10,barro:11,metal:12,borracha:13,pano:14};
+var TIPO={nada:0,vidro:1,folha:2,casca:3,telha:4,painel:5,madeira:6,ferro:7,concreto:8,tijolo:9,liso:10,barro:11,metal:12,borracha:13,pano:14,azulejo:15,ceramica:16};
 /* Massa: junta muitas formas coloridas numa malha só (um desenho por quadro). */
 function Massa(){ this.p=[]; this.n=[]; this.c=[]; this.t=[]; this.tp=0; this.vs=0; }
 Massa.prototype={
-  geo(g,cor,m){ const q=g.index?g.toNonIndexed():g, P=q.attributes.position, c=new T.Color(cor), v=new T.Vector3(), nm=m?new T.Matrix3().getNormalMatrix(m):null; if(!q.attributes.normal) q.computeVertexNormals(); const N=q.attributes.normal, U=this.tp===1||this.tp===5?q.attributes.uv:null; if(this.tp===1) this.vs=(this.vs*37+11)%251;
-    for(let i=0;i<P.count;i++){ v.fromBufferAttribute(P,i); if(m) v.applyMatrix4(m); this.p.push(v.x,v.y,v.z); v.fromBufferAttribute(N,i); if(nm) v.applyMatrix3(nm).normalize(); this.n.push(v.x,v.y,v.z); this.c.push(c.r,c.g,c.b); this.t.push(this.tp,U?U.getX(i)*250:0,U?U.getY(i)*250:0,this.vs); } return this; },
+  geo(g,cor,m){ let q=g; if(!g.attributes.normal){ if(g.index) q=g.toNonIndexed(); q.computeVertexNormals(); } const c=new T.Color(cor), pa=q.attributes.position.array, na=q.attributes.normal.array, I=q.index?q.index.array:null, U=this.tp===1||this.tp===5?q.attributes.uv:null, e=m?m.elements:null, k=m?new T.Matrix3().getNormalMatrix(m).elements:null, p=this.p, n=this.n, cc=this.c, t=this.t, tp=this.tp; if(tp===1) this.vs=(this.vs*37+11)%251; const vs=this.vs, r=c.r, G=c.g, b=c.b, N=I?I.length:q.attributes.position.count;
+    for(let a=0;a<N;a++){ const i=I?I[a]:a, o=i*3; let x=pa[o],y=pa[o+1],z=pa[o+2]; if(e) p.push(e[0]*x+e[4]*y+e[8]*z+e[12],e[1]*x+e[5]*y+e[9]*z+e[13],e[2]*x+e[6]*y+e[10]*z+e[14]); else p.push(x,y,z); x=na[o]; y=na[o+1]; z=na[o+2]; if(k){ const X=k[0]*x+k[3]*y+k[6]*z, Y=k[1]*x+k[4]*y+k[7]*z, Z=k[2]*x+k[5]*y+k[8]*z, l=1/(Math.sqrt(X*X+Y*Y+Z*Z)||1); n.push(X*l,Y*l,Z*l); } else n.push(x,y,z); cc.push(r,G,b); t.push(tp,U?U.getX(i)*250:0,U?U.getY(i)*250:0,vs); } return this; },
   de(t,f){ const a=this.tp; this.tp=t; f(this); this.tp=a; return this; },
   _m(x,y,z,ry,rx,rz){ return new T.Matrix4().compose(new T.Vector3(x||0,y||0,z||0),new T.Quaternion().setFromEuler(new T.Euler(rx||0,ry||0,rz||0,'YXZ')),new T.Vector3(1,1,1)); },
   /* y é a BASE da caixa e do cilindro */

@@ -155,7 +155,7 @@ function efeitosVivos(dt){ const d=W.dirige, ch=(k,p)=>Math.random()<p*dt;
 
 /* ---------- ajuste de visual na tela de Ajustes ---------- */
 /* versão no ar e visual em uso: aparecem na capa, para dar para conferir de olho se o aparelho abriu a mais nova */
-var VERSAO='30/12, 9h';
+var VERSAO='02/01, 10h22';
 var pedidoVisual=()=>{ if(VIZ.pronto) return VIZ.pedido; let q=null; try{ q=localStorage.getItem('placapreta:visual'); }catch(e){} return q==='0'||q==='1'||q==='2'?+q:'auto'; };
 var nomeVisual=()=>{ const p=pedidoVisual(); return p==='auto'?(VIZ.pronto&&VIZ.nivel===0?'Leve':'Automático'):NIV[p].n; };
 function chipsVisual(){ const p=VIZ.pedido, o=[['auto','Automático'],[0,'Leve'],[1,'Equilibrado'],[2,'Máximo']]; return `<div class="chips">${o.map(x=>bt(x[1],()=>pedeVisual(x[0]),{press:p===x[0],c:'pq',off:!FX.ok&&x[0]>0})).join('')}</div><p class="pq mut">${!FX.ok?'Este aparelho só aguenta o Leve.':p==='auto'?'O jogo escolhe sozinho. Agora está no '+NIV[VIZ.nivel].n+'.'+(VIZ.nivel?'':' Ele desceu porque ficou lento.'):['Gasta menos bateria. Pessoas e carros ficam simples, sem reflexo nem brilho.','Todos os efeitos, no ponto para celular.','Mais nitidez. Esquenta mais o aparelho.'][p]}</p>`; }
